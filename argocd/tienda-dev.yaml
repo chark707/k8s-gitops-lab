@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tienda-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/chark707/k8s-gitops-lab.git   # tu repo
+    targetRevision: main                                      # rama que sigue
+    path: overlays/dev                                       # el overlay de Kustomize
+  destination:
+    server: https://kubernetes.default.svc                    # este mismo cluster
+    namespace: kz-dev
+  syncPolicy:
+    automated:
+      prune: true       # si borrás algo en Git, lo borra del cluster
+      selfHeal: true    # si alguien lo toca a mano, lo vuelve a como dice Git

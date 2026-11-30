@@ -1,0 +1,21 @@
+# OVERLAY PROD: la base + más réplicas, otra versión y más memoria
+namespace: kz-prod
+resources:
+  - namespace.yaml
+  - ../../base
+labels:
+  - pairs:
+      ambiente: prod
+replicas:
+  - name: tienda
+    count: 3
+images:
+  - name: nginx
+    newTag: "1.28"
+configMapGenerator:
+  - name: tienda-cfg
+    literals:
+      - AMBIENTE=prod
+      - LOG_LEVEL=warn
+patches:
+  - path: recursos-prod.yaml

@@ -1,0 +1,16 @@
+# Parche: solo los campos que cambian (Kustomize lo "mezcla" con la base)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tienda
+spec:
+  template:
+    spec:
+      containers:
+        - name: web
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi

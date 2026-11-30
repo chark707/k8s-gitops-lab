@@ -1,0 +1,4 @@
+# BASE: lo que es igual en todos los ambientes
+resources:
+  - deployment.yaml
+  - service.yaml

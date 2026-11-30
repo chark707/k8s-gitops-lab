@@ -1,0 +1,13 @@
+# OVERLAY DEV: la base + lo propio de dev
+namespace: kz-dev
+resources:
+  - namespace.yaml
+  - ../../base
+labels:
+  - pairs:
+      ambiente: dev
+configMapGenerator:
+  - name: tienda-cfg
+    literals:
+      - AMBIENTE=dev
+      - LOG_LEVEL=debug
